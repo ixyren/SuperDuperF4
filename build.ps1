@@ -74,6 +74,27 @@ if ($Mode -eq "release") {
   Compress-Archive -Path "bin/32/*" -DestinationPath $Zip86
   Compress-Archive -Path "bin/64/*" -DestinationPath $Zip64
   Write-Output "Packaged $Zip86 and $Zip64"
+
+  $Makensis = Get-Command makensis -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source
+  if (-not $Makensis) {
+    foreach ($candidate in @(
+      "C:\Program Files (x86)\NSIS\makensis.exe",
+      "C:\Program Files\NSIS\makensis.exe",
+      (Join-Path $env:LOCALAPPDATA "Programs\NSIS\makensis.exe")
+    )) {
+      if (Test-Path $candidate) {
+        $Makensis = $candidate
+        break
+      }
+    }
+  }
+  if ($Makensis) {
+    & $Makensis -V2 -Dx64 "installer.nsi"
+    if ($LASTEXITCODE -ne 0) { throw "makensis failed" }
+    Write-Output "Built bin/SuperDuperF4-$Version-Setup.exe"
+  } else {
+    Write-Warning "makensis.exe not found; skipping NSIS installer generation."
+  }
 }
 
 if ($Mode -eq "test") {

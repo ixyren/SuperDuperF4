@@ -23,6 +23,16 @@ Muchos juegos en pantalla completa exclusiva, aplicaciones Electron/Chromium, ju
 
 ---
 
+## Descargas (v2.0.0)
+
+Desde la página oficial de [Releases en GitHub](https://github.com/ixyren/SuperDuperF4/releases/tag/v2.0.0) puedes descargar:
+
+- **Instalador Windows (x64 y x86 automático):** [`SuperDuperF4-2.0.0-Setup.exe`](https://github.com/ixyren/SuperDuperF4/releases/download/v2.0.0/SuperDuperF4-2.0.0-Setup.exe)
+- **Portable 64-bit (x64):** [`SuperDuperF4-2.0.0-x64.zip`](https://github.com/ixyren/SuperDuperF4/releases/download/v2.0.0/SuperDuperF4-2.0.0-x64.zip)
+- **Portable 32-bit (x86):** [`SuperDuperF4-2.0.0-x86.zip`](https://github.com/ixyren/SuperDuperF4/releases/download/v2.0.0/SuperDuperF4-2.0.0-x86.zip)
+
+---
+
 ## ¿Qué cambia respecto a SuperF4 v1.4?
 
 | Característica | SuperF4 v1.4 (2019) | SuperDuperF4 v2.0.0 (2026) |

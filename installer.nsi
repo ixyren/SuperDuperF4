@@ -28,7 +28,7 @@
 ; General
 
 Name "${APP_NAME} ${APP_VERSION}"
-OutFile "bin\${APP_NAME}-${APP_VERSION}.exe"
+OutFile "bin\${APP_NAME}-${APP_VERSION}-Setup.exe"
 InstallDir "$APPDATA\${APP_NAME}\"
 InstallDirRegKey HKCU "Software\${APP_NAME}" "Install_Dir"
 RequestExecutionLevel user
@@ -155,6 +155,7 @@ Section "" sec_app
   !endif
   File "${APP_NAME}.ini"
   File "LICENSE"
+  File "README.md"
 
   WriteRegStr HKCU "Software\${APP_NAME}" "Install_Dir" "$INSTDIR"
   WriteRegStr HKCU "Software\${APP_NAME}" "Version" "${APP_VERSION}"
@@ -300,6 +301,7 @@ Section "Uninstall"
   Delete /REBOOTOK "$INSTDIR\${APP_NAME}.ini"
   Delete /REBOOTOK "$INSTDIR\${APP_NAME}-old.ini"
   Delete /REBOOTOK "$INSTDIR\LICENSE"
+  Delete /REBOOTOK "$INSTDIR\README.md"
   Delete /REBOOTOK "$INSTDIR\Uninstall.exe"
   RMDir  /REBOOTOK "$INSTDIR"
 
